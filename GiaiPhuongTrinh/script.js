@@ -4,7 +4,9 @@ function ucln(a, b) {
     a = Math.abs(Math.round(a));
     b = Math.abs(Math.round(b));
     while (b) {
-        [a, b] = [b, a % b];
+        let temp = b; // Lưu trữ giá trị của b
+        b = a % b;    // b mới là phần dư
+        a = temp;     // a mới là b cũ
     }
     return a;
 }
@@ -93,4 +95,5 @@ document.getElementById('quadraticForm').addEventListener('submit', function(eve
         // Vô nghiệm
         solutionDisplay.textContent = "Phương trình vô nghiệm vì Delta < 0";
     }
+
 });
